@@ -1,5 +1,6 @@
 // src/context/ProjectUploadContext.jsx
 import React, { createContext, useContext, useState, useEffect } from "react";
+import axios from "axios";
 
 const ProjectUploadContext = createContext();
 
@@ -18,39 +19,32 @@ export const ProjectUploadProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const API_BASE = "http://localhost:5000/api/listings";
+  const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api") + "/listings";
 
   // Fetch projects from backend
   const fetchProjects = async () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`${API_BASE}/explore`);
-      if (!response.ok) throw new Error(`Failed to fetch projects: ${response.status}`);
-      const data = await response.json();
-      setProjects(data);
+      const response = await axios.get(`${API_BASE}/explore`);
+      setProjects(response.data);
     } catch (err) {
       console.error("Error fetching projects:", err);
-      setError(err.message);
+      setError(err.response?.data?.error || err.message);
     } finally {
       setLoading(false);
     }
   };
 
   // Upload project
-  const uploadProject = async (formData, token) => {
+  const uploadProject = async (formData) => {
     try {
-      const response = await fetch(`${API_BASE}/upload`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
+      const response = await axios.post(`${API_BASE}/upload`, formData, {
+        withCredentials: true,
+        headers: { "Content-Type": "multipart/form-data" },
       });
 
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Failed to upload project");
-
+      const data = response.data;
       // Add new project to state
       if (data && data.id) setProjects((prev) => [data, ...prev]);
       else await fetchProjects();
@@ -58,7 +52,7 @@ export const ProjectUploadProvider = ({ children }) => {
       return data;
     } catch (err) {
       console.error("Error uploading project:", err);
-      throw err;
+      throw err.response?.data || err;
     }
   };
 

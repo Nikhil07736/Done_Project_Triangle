@@ -142,19 +142,14 @@ export default function PostProject() {
     try {
       setAiLoading((prev) => ({ ...prev, [docType]: true }));
 
-      const res = await fetch("http://localhost:5000/api/ai/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          docType,
-          title: form.title,
-          description: form.description,
-          techStack: form.tech_stack,
-        }),
+      const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL || "/api"}/ai/generate`, {
+        docType,
+        title: form.title,
+        description: form.description,
+        techStack: form.tech_stack,
       });
 
-      if (!res.ok) throw new Error(await res.text());
-      const data = await res.json();
+      const data = res.data;
 
       setForm((f) => ({
         ...f,
@@ -174,7 +169,7 @@ export default function PostProject() {
     const fileUrl = form.documents[docType];
     if (!fileUrl) return alert("No file available for conversion!");
     try {
-      const res = await fetch("http://localhost:5000/api/ai/convert", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL || "/api"}/ai/convert`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fileUrl, format, docType }),

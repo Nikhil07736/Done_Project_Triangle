@@ -26,7 +26,7 @@ const ChatPage = () => {
         axios.get(`/api/conversations/${conversationId}`).then(res => setConversationInfo(res.data));
         axios.get(`/api/conversations/${conversationId}/messages`).then(res => setMessages(res.data));
 
-        const socketURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+        const socketURL = window.location.hostname === 'localhost' ? '' : 'https://projecttriangle-backend.onrender.com';
         socketRef.current = io(socketURL);
         socketRef.current.emit('join_room', `conversation-${conversationId}`);
 

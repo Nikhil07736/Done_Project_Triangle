@@ -82,7 +82,7 @@ const ExploreProjects = () => {
                   <img
                     src={
                       project.cover_image
-                        ? `http://localhost:5000/${project.cover_image}` // ✅ Corrected: Added backticks
+                        ? `/${project.cover_image}` // ✅ Corrected: Added backticks
                         : placeholderImage
                     }
                     alt={project.title}

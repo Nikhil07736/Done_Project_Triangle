@@ -45,7 +45,7 @@ const ViewProposalsPage = () => {
         setLoading(true); // Set initial loading state
         fetchProposals();
 
-        const socketURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+        const socketURL = window.location.hostname === 'localhost' ? '' : 'https://projecttriangle-backend.onrender.com';
         socketRef.current = io(socketURL);
 
         socketRef.current.on('receive_message', (incomingMessage) => {

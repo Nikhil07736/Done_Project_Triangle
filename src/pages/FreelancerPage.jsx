@@ -11,7 +11,7 @@ const FreelancerPage = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/projects");
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL || "/api"}/projects`);
         const data = await res.json();
         setProjects(data);
       } catch (error) {
@@ -87,7 +87,7 @@ const FreelancerPage = () => {
                 </div>
                 {project.fileUrl && (
                   <a
-                    href={`http://localhost:5000${project.fileUrl}`}
+                    href={`${(import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/api\/?$/, "")}${project.fileUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-teal-400 hover:text-teal-300 underline transition-colors"

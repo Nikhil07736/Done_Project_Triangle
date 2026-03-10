@@ -1,7 +1,7 @@
 // src/services/listingsAPI.js
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_BASE_URL;
+const API_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 // ✅ POST /api/listings/upload (multipart/form-data)
 export const uploadProject = async (formData) => {

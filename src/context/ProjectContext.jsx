@@ -22,7 +22,7 @@ export const ProjectProvider = ({ children }) => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/projects'); // <-- Replace with your API endpoint
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "/api"}/projects`); // <-- Replace with your API endpoint
         if (!response.ok) {
           throw new Error(`Failed to fetch projects: ${response.status}`);
         }

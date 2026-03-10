@@ -55,7 +55,7 @@ export default function BuyNowPage() {
         setLoading(true);
         setError(null);
         try {
-            const orderResponse = await axios.post('http://localhost:5000/api/payment/order', 
+            const orderResponse = await axios.post(`${import.meta.env.VITE_API_BASE_URL || "/api"}/payment/order`, 
                 {
                     amount: paymentDetails.totalAmount,
                     receipt: `receipt_project_${project.id}`, // ✅ Corrected: Added backticks
@@ -79,7 +79,7 @@ export default function BuyNowPage() {
                     };
                     
                     try {
-                        await axios.post('http://localhost:5000/api/payment/verify', verificationData, { withCredentials: true });
+                        await axios.post(`${import.meta.env.VITE_API_BASE_URL || "/api"}/payment/verify`, verificationData, { withCredentials: true });
                         setIsModalOpen(true);
                     } catch (verifyError) {
                         console.error('Payment verification failed:', verifyError);
@@ -118,7 +118,7 @@ export default function BuyNowPage() {
                         <h2 className="text-2xl font-bold text-teal-400 mb-6">Order Summary</h2>
                         <div className="flex items-center space-x-4 p-4 rounded-lg bg-gray-800/50">
                             <img 
-                                src={project.cover_image ? `http://localhost:5000/${project.cover_image}` : "https://placehold.co/80x80/0d1117/2dd4bf?text=Project"}  // ✅ Corrected: Added backticks
+                                src={project.cover_image ? `/${project.cover_image}` : "https://placehold.co/80x80/0d1117/2dd4bf?text=Project"}  // ✅ Corrected: Added backticks
                                 alt={project.title} 
                                 className="w-20 h-20 rounded-md object-cover flex-shrink-0" 
                             />
